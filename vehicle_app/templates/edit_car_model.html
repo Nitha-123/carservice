@@ -1,0 +1,142 @@
+{% extends 'dashboard.html' %}
+{% block content %}
+
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+
+      <div class="card shadow-lg border-0 rounded-4">
+        <div class="card-body p-4">
+
+          <h3 class="mb-3 text-center fw-bold">Add Car Model</h3>
+          <p class="text-muted text-center mb-4">Enter car model details below</p>
+
+          <form method="post" action="{% url 'update_car_model' c_id=car.id %}">
+            {% csrf_token %}
+
+             Brand Dropdown
+             <div class="mb-3">
+              <label class="form-label fw-semibold">Brand Name</label>
+              <select class="form-select rounded-3" name="brand" required>
+                <option value="">Select Brand</option>
+                {% for i in car_model %}
+                  <option value="{{ i.id }}">{{ i.Brand_Name }}</option>
+                {% empty %}
+                  <option>No brands available</option>
+                {% endfor %}
+              </select>
+            </div>
+<!--              <div class="mb-3">-->
+<!--  <label class="form-label fw-semibold">Brand Name</label>-->
+<!--  <select class="form-select rounded-3" name="brand" required>-->
+<!--    <option value="">Select Brand</option>-->
+
+<!--    {% for i in car_model %}-->
+<!--      <option value="{{ i.Brand_Name }}"-->
+<!--        {% if i.Brand_Name == car.Brand_Name %}-->
+<!--          selected-->
+<!--        {% endif %}>-->
+<!--        {{ i.Brand_Name }}-->
+<!--      </option>-->
+<!--    {% endfor %}-->
+<!--  </select>-->
+<!--</div>-->
+
+            <!-- Model Name -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Model Name</label>
+              <input type="text" class="form-control rounded-3"
+                     name="model_name" placeholder="Enter Model Name" value="{{ car.Car_Model_Name}}" required>
+            </div>
+
+            <!-- Description -->
+            <div class="mb-3">
+              <label class="form-label fw-semibold">Description</label>
+              <textarea class="form-control rounded-3"
+                        rows="3" name="description"
+                        placeholder="Enter Description" value="{{ car.Description }}" ></textarea>
+            </div>
+
+            <!-- Color Selection -->
+            <div class="mb-4">
+              <label class="form-label fw-semibold d-block mb-2" value="{{ car.Color }}" >Select Color</label>
+
+              <div class="d-flex gap-4">
+
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="color"
+                         value="{{ car.Color }}" required>
+                  <label class="form-check-label text-danger fw-semibold">
+                    ● Red
+                  </label>
+                </div>
+
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="color"
+                         value="{{ car.Color }}" >
+                  <label class="form-check-label text-secondary fw-semibold">
+                    ● White
+                  </label>
+                </div>
+
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="color"
+                        value="{{ car.Color }}" >
+                  <label class="form-check-label text-dark fw-semibold">
+                    ● Black
+                  </label>
+                </div>
+
+              </div>
+            </div>
+              <!-- Fuel Type -->
+<div class="mb-4">
+  <label class="form-label fw-semibold d-block mb-2" value="{{ car.Fuel_Type}}" >Fuel Type</label>
+
+  <div class="d-flex gap-4">
+
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="fuel"
+              value="{{ car.Fuel_Type}}" required>
+      <label class="form-check-label fw-semibold">
+        ⛽ Petrol
+      </label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="fuel"
+              value="{{ car.Fuel_Type}}">
+      <label class="form-check-label fw-semibold">
+        🚗 Diesel
+      </label>
+    </div>
+
+    <div class="form-check">
+      <input class="form-check-input" type="radio" name="fuel"
+              value="{{ car.Fuel_Type}}" >
+      <label class="form-check-label fw-semibold">
+        🔋 CNG
+      </label>
+    </div>
+
+  </div>
+</div>
+
+            <!-- Buttons -->
+            <div class="d-grid">
+              <button type="submit"
+                      class="btn btn-primary btn-lg rounded-3">
+                 Update
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

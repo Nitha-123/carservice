@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="card-body">
+                    <h4 class="card-title">DISPLAY CONTACT</h4>
+<!--                    <p class="card-description"> Add class <code>.table-bordered</code>-->
+<!--                    </p>-->
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+
+                               <th>YOUR NAME</th>
+                               <th>YOUR EMAIL</th>
+                               <th>YOUR PHONE NUMBER</th>
+                              <th>SUBJECT</th>
+                              <th>MESSAGE</th>
+                               <th>OPTIONS</th>
+                          </tr>
+
+                                    {% for i in contact %}
+                                    <tr>
+                                      <td>{{i.Your_Name}}</td>
+                                        <td>{{i.Your_Email}}</td>
+                                        <td>{{i.Your_Phone}}</td>
+                                        <td>{{i.Subject}}</td>
+                                        <td>{{i.Message}}</td>
+                                      <td>
+                                        <a href="{% url 'delete_contact' d_id=i.id %}">
+                                          <button class="btn btn-primary">delete</button>
+                                        </a>
+                                      </td>
+                                    </tr>
+                                    {% endfor %}
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+</body>
+</html>
+{% endblock %}

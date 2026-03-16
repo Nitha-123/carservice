@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="card-body">
+                    <h4 class="card-title">DISPLAY BRAND</h4>
+<!--                    <p class="card-description"> Add class <code>.table-bordered</code>-->
+<!--                    </p>-->
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+
+                               <th>BRAND NAME</th>
+                               <th>IMAGES</th>
+                               <th>DECRIPTION</th>
+                               <th>OPTIONS</th>
+                          </tr>
+
+                                    {% for i in view %}
+                                    <tr>
+                                      <td>{{i.Brand_Name}}</td>
+
+
+
+                                      <td><img src="{{i.Brand_Image.url}}" width="100px" height="100px"></td>
+                                        <td>{{i.Description}}</td>
+                                      <td>
+                                        <a href="{% url 'edit_brand' ab_id=i.id %}">
+                                          <button class="btn btn-primary">Edit</button>
+                                        </a>
+                                        <a href="{% url 'delete_brand' ab_id=i.id %}">
+                                          <button class="btn btn-primary">delete</button>
+                                        </a>
+                                      </td>
+                                    </tr>
+                                    {% endfor %}
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+</body>
+</html>
+{% endblock %}

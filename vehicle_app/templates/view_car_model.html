@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="card-body">
+                    <h4 class="card-title">DISPLAY CAR MODELS</h4>
+<!--                    <p class="card-description"> Add class <code>.table-bordered</code>-->
+<!--                    </p>-->
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+
+                               <th>BRAND NAME</th>
+                               <th>MODEL NAME</th>
+                               <th>DESCRIPTION</th>
+                              <th>COLOUR</th>
+                              <th>FUEL</th>
+                               <th>OPTIONS</th>
+                          </tr>
+
+                                    {% for i in car %}
+                                    <tr>
+                                      <td>{{i.Brand_Name}}</td>
+                                        <td>{{i.Car_Model_Name}}</td>
+                                        <td>{{i.Description}}</td>
+                                        <td>{{i.Color}}</td>
+                                        <td>{{i.Fuel_Type}}</td>
+                                      <td>
+                                        <a href="{% url 'edit_car_model' c_id=i.id %}">
+                                          <button class="btn btn-primary">Edit</button>
+                                        </a>
+                                        <a href="{% url 'delete_car_model' c_id=i.id %}">
+                                          <button class="btn btn-primary">delete</button>
+                                        </a>
+                                      </td>
+                                    </tr>
+                                    {% endfor %}
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+</body>
+</html>
+{% endblock %}

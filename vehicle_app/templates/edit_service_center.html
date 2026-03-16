@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Edit Service Center</h4>
+                    <p class="card-description"> Edit  Service Center </p>
+                    <form class="forms-sample" method="post" action="{% url 'update_service_center' cs_id=cs.id %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                      <div class="form-group">
+                        <label for="exampleInputName1">Center_Name</label>
+                        <input type="text" class="form-control" id="exampleInputName1" placeholder="Name" name="name" value="{{cs.Center_Name}}">
+                      </div>
+
+                    <div class="form-group">
+                        <label for="location">Location</label>
+                        <input type="text" class="form-control" id="location" placeholder="Location" name="location" value="{{cs.Location}}">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="phone_number">Phone Number</label>
+                        <input type="number" class="form-control" id="phone_number" placeholder="phone number" name="phone" value="{{cs.Phone_Number}}">
+                      </div>
+
+                        <div class="form-group">
+                        <label for="email">Email </label>
+                        <input type="email" class="form-control" id="email" placeholder="Name" name="email" value="{{cs.Email}}">
+                      </div>
+
+                      <div class="mb-3">
+                                <label for="formFileLg" class="form-label">Upload Image</label>
+                                <input class="form-control form-control-lg " id="formFileLg" name="image" type="file" value="{{cs.Image.url}}">
+                            </div>
+
+                      <div class="form-group">
+                        <label for="exampleTextarea1">Description</label>
+                        <textarea class="form-control" id="exampleTextarea1" rows="4" name="description">{{cs.Description}}</textarea>
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Update</button>
+
+                    </form>
+                  </div>
+                </div>
+              </div>
+</body>
+</html>
+{% endblock %}

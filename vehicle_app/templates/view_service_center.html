@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="card-body">
+                    <h4 class="card-title">DISPLAY SERVICE CENTER</h4>
+<!--                    <p class="card-description"> Add class <code>.table-bordered</code>-->
+<!--                    </p>-->
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+
+                            <th>SERVICE CENTER NAME</th>
+                              <th>LOCATION</th>
+                              <th>PHONE NUMBER</th>
+                              <th>EMAIL</th>
+                              <th>IMAGES</th>
+                            <th>DESCRIPTION</th>
+
+                            <th>OPTIONS</th>
+                          </tr>
+
+                                    {% for i in data %}
+                                    <tr>
+                                      <td>{{i.Center_Name}}</td>
+                                        <td>{{i.Location}}</td>
+                                        <td>{{i.Phone_Number}}</td>
+                                        <td>{{i.Email}}</td>
+
+
+                                      <td><img src="{{i.Image.url}}" width="100px" height="100px"></td>
+                                        <td>{{i.Description}}</td>
+                                      <td>
+                                        <a href="{% url 'edit_service_center' cs_id=i.id%}">
+                                          <button class="btn btn-primary">Edit</button>
+                                        </a>
+                                        <a href="{% url 'delete_service_center' cs_id=i.id %}">
+                                          <button class="btn btn-primary">delete</button>
+                                        </a>
+                                      </td>
+                                    </tr>
+                                    {% endfor %}
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+</body>
+</html>
+{% endblock %}

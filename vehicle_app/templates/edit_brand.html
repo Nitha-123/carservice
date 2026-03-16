@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                  <div class="card-body">
+                    <h4 class="card-title">Edit Brand </h4>
+                    <p class="card-description"> Edit  Brand  </p>
+                    <form class="forms-sample" method="post" action="{% url 'update_brand' ab_id=ab.id %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                      <div class="form-group">
+                        <label for="exampleInputName1">Brand Name</label>
+                        <input type="text" class="form-control" id="exampleInputName1" placeholder="name" name="name" value="{{ ab.Brand_Name}}">
+                      </div>
+
+                      <div class="mb-3">
+                                <label for="formFileLg" class="form-label">Brand Logo</label>
+                                <input class="form-control form-control-lg bg-dark" id="formFileLg" name="image" type="file" value="{{ ab.Brannd_Image}}">
+                            </div>
+
+                      <div class="form-group">
+                        <label for="exampleTextarea1">Description</label>
+                        <textarea class="form-control" id="exampleTextarea1" rows="4" name="description">{{ ab.Description}}</textarea>
+                      </div>
+                      <button type="submit" class="btn btn-primary mr-2">Update</button>
+
+                    </form>
+                  </div>
+                </div>
+              </div>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+{% extends 'dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="card-body">
+                    <h4 class="card-title">DISPLAY BOOKINGS</h4>
+<!--                    <p class="card-description"> Add class <code>.table-bordered</code>-->
+<!--                    </p>-->
+                    <div class="table-responsive">
+                      <table class="table table-bordered">
+                        <thead>
+                          <tr>
+
+                               <th>Full Name</th>
+                               <th>Email</th>
+                               <th>Phone Number</th>
+                              <th>Brand Name</th>
+                              <th>Model Name</th>
+                              <th>Car Type</th>
+                              <th>Fuel Type</th>
+                              <th>Colour</th>
+                              <th>Registrartion Number</th>
+                              <th>Kilometers</th>
+                              <th>Service type</th>
+                              <th>Date</th>
+
+
+                               <th>OPTIONS</th>
+                          </tr>
+
+                                    {% for i in booking %}
+                                    <tr>
+                                      <td>{{i.Full_Name}}</td>
+                                        <td>{{i.Email_Address}}</td>
+                                        <td>{{i.Phone_Number}}</td>
+                                        <td>{{i.Brand_Name}}</td>
+                                        <td>{{i.Model_Name}}</td>
+                                         <td>{{i.Car_Type}}</td>
+                                         <td>{{i.Fuel_Type}}</td>
+                                         <td>{{i.Colour}}</td>
+                                        <td>{{i.Registration_Number}}</td>
+                                         <td>{{i.Kilometers}}</td>
+                                         <td>{{i.Service_Type}}</td>
+                                         <td>{{i.Date}}</td>
+
+
+                                      <td>
+                                        <a href="{% url 'delete_bookings' b_id=i.id %}">
+                                          <button class="btn btn-primary">delete</button>
+                                        </a>
+                                      </td>
+                                    </tr>
+                                    {% endfor %}
+                        </thead>
+                        <tbody>
+
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+</body>
+</html>
+{% endblock %}
